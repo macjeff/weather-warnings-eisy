@@ -1,0 +1,41 @@
+# Weather Warnings for eisy
+
+Know what the warning actually says: National Weather Service warnings, watches and advisories for your ZIP code on your eisy, with the alert name and full text, ready for your programs. No account and no key.
+
+- Up to 5 alerts at once, the most serious first, each with the alert name, severity, urgency, minutes left, headline, what to do, area and details
+- A summary screen with the level (Clear, Statement, Advisory, Watch, Warning), the top alert, and one line each for tornado, thunderstorm, flood, winter, wind, heat, cold and tropical
+- Choose from 110 alert types with a simple yes or no. The common severe ones start as yes
+- On is sent for each new warning and Off when no warning is left, so a program can flash lights, make an announcement or send you a notification
+- Only the newest alert of each name is shown, and a Warning replaces the Watch for the same hazard
+- A Test Warning button lets you try your programs
+
+Good to know: U.S. and territories only. It checks every minute, and internet, power or the service can fail, so it is not a replacement for a weather radio or official warnings. Very long text is cut on the node screens and shown in full on the plugin's page. Your ZIP code is sent to the free zippopotam.us service (place data from GeoNames, CC BY 4.0) to find your map position. Not affiliated with the National Weather Service or NOAA.
+
+## Setup
+1. Install and start the plugin.
+2. In Configuration enter your **zip_code** and Save.
+3. Change any alert type from yes to no, or no to yes.
+4. Press **Test Warning** on the controller to check your programs. Your programs will really act on it.
+
+## Nodes
+- **Weather Summary**: Level (Clear, Statement, Advisory, Watch, Warning), number of active alerts, the name of the top alert, and one line each for tornado, thunderstorm, flood, winter, wind, heat, cold and tropical. It sends On for each new warning and Off when no warning is left.
+- **Weather Alert 1 to 5**: the most serious alerts, with the alert name, severity, urgency, certainty, minutes left, headline, what to do, two Area boxes and six Details boxes. Text is split between words; anything longer than the boxes hold is in full on the plugin's page.
+
+The plugin page also shows each alert's whole text (turn off with full_text_on_dashboard).
+
+Only the newest alert of each name is shown, so a re-issued statement replaces the earlier one. A Warning replaces the Watch or Advisory for the same hazard. The plugin checks every minute.
+
+## Program ideas
+- If Weather Summary is switched On, send a notification.
+- If Weather Summary Tornado is Warning, turn all the lights on.
+
+## Which area
+
+- **area**: `zip` shows only alerts that cover the spot your ZIP code (or latitude and longitude) points to. `county` shows every alert in your county, which includes that spot. `both` means your spot and the whole county, the same list as `county`.
+
+## Changelog
+
+1.0.0 - December 26, 2026
+- First store release.
+
+FULLY COMPATIBLE WITH NEW EISY PLUGINS.
