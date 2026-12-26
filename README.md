@@ -2,6 +2,8 @@
 
 Know what the warning actually says: National Weather Service warnings, watches and advisories for your ZIP code on your eisy, with the alert name and full text, ready for your programs. No account and no key.
 
+![A test alert on the node screen](weather-warnings.png)
+
 - Up to 5 alerts at once, the most serious first, each with the alert name, severity, urgency, minutes left, headline, what to do, area and details
 - A summary screen with the level (Clear, Statement, Advisory, Watch, Warning), the top alert, and one line each for tornado, thunderstorm, flood, winter, wind, heat, cold and tropical
 - Choose from 110 alert types with a simple yes or no. The common severe ones start as yes
