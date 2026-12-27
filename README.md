@@ -1,9 +1,10 @@
 # Weather Warnings for eisy
 
-Know what the warning actually says: National Weather Service warnings, watches and advisories for your ZIP code on your eisy, with the alert name and full text, ready for your programs. No account and no key.
+Know what the warning actually says: National Weather Service warnings, watches and advisories for your actual street address on your eisy, with the alert name and full text, ready for your programs. No account and no key.
 
 ![A test alert on the node screen](weather-warnings.png)
 
+- Enter your street address so alerts are for your house, or just a ZIP code
 - Up to 5 alerts at once, the most serious first, each with the alert name, severity, urgency, minutes left, headline, what to do, area and details
 - A summary screen with the level (Clear, Statement, Advisory, Watch, Warning), the top alert, and one line each for tornado, thunderstorm, flood, winter, wind, heat, cold and tropical
 - Choose from 110 alert types with a simple yes or no. The common severe ones start as yes
@@ -11,11 +12,11 @@ Know what the warning actually says: National Weather Service warnings, watches 
 - Only the newest alert of each name is shown, and a Warning replaces the Watch for the same hazard
 - A Test Warning button lets you try your programs
 
-Good to know: U.S. and territories only. It checks every minute, and internet, power or the service can fail, so it is not a replacement for a weather radio or official warnings. Very long text is cut on the node screens and shown in full on the plugin's page. Your ZIP code is sent to the free zippopotam.us service (place data from GeoNames, CC BY 4.0) to find your map position. Not affiliated with the National Weather Service or NOAA.
+Good to know: U.S. and territories only. It checks every minute, and internet, power or the service can fail, so it is not a replacement for a weather radio or official warnings. Very long text is cut on the node screens and shown in full on the plugin's page. A street address is looked up with the free US Census Bureau service, and a ZIP code with the free zippopotam.us service (place data from GeoNames, CC BY 4.0), to find your map position. Not affiliated with the National Weather Service or NOAA.
 
 ## Setup
 1. Install and start the plugin.
-2. In Configuration enter your **zip_code** and Save.
+2. In Configuration enter your street **address** (for example 100 Main St, Springfield, IL) and your **zip_code** as the backup, and Save.
 3. Change any alert type from yes to no, or no to yes.
 4. Press **Test Warning** on the controller to check your programs. Your programs will really act on it.
 
@@ -33,9 +34,12 @@ Only the newest alert of each name is shown, so a re-issued statement replaces t
 
 ## Which area
 
-- **area**: `zip` shows only alerts that cover the spot your ZIP code (or latitude and longitude) points to. `county` shows every alert in your county, which includes that spot. `both` means your spot and the whole county, the same list as `county`.
+- **area**: `zip` shows only alerts that cover the spot your address, ZIP code (or latitude and longitude) points to. `county` shows every alert in your county, which includes that spot. `both` means your spot and the whole county, the same list as `county`.
 
 ## Changelog
+
+1.0.1 - December 27, 2026
+- New address setting: use your actual street address instead of only a ZIP code.
 
 1.0.0 - December 26, 2026
 - First store release.
