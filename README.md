@@ -1,6 +1,6 @@
 # Weather Warnings for eisy
 
-Know what the warning actually says: National Weather Service warnings, watches and advisories for your actual street address on your eisy, with the alert name and full text, ready for your programs. No account and no key.
+Know what the warning actually says: National Weather Service warnings, watches and advisories for your actual street address on your eisy, with the alert name and full text, ready for your programs. NEW in 1.1: have your Echo say a sentence you type for each alert; [Alexa Devices](https://github.com/macjeff/alexa-devices-eisy) is supported directly. No account and no key.
 
 ![A test alert on the node screen](weather-warnings.png)
 
@@ -9,6 +9,7 @@ Know what the warning actually says: National Weather Service warnings, watches 
 - A summary screen with the level (Clear, Statement, Advisory, Watch, Warning), the top alert, and one line each for tornado, thunderstorm, flood, winter, wind, heat, cold and tropical
 - Choose from 110 alert types with a simple yes or no. The common severe ones start as yes
 - On is sent for each new warning and Off when no warning is left, so a program can flash lights, make an announcement or send you a notification
+- Optional announcements: for the alert types you choose, type a sentence and your Echo says it (needs the Alexa Devices plugin, version 2.1 or newer), or switch a button or switch on (needs Allow Unrestricted ISY Access ticked for this plugin). Test Warning never announces
 - Only the newest alert of each name is shown, and a Warning replaces the Watch for the same hazard
 - A Test Warning button lets you try your programs
 
@@ -37,6 +38,10 @@ Only the newest alert of each name is shown, so a re-issued statement replaces t
 - **area**: `zip` shows only alerts that cover the spot your address, ZIP code (or latitude and longitude) points to. `county` shows every alert in your county, which includes that spot. `both` means your spot and the whole county, the same list as `county`.
 
 ## Changelog
+
+1.1.0 - December 27, 2026
+- New optional announcements: type a sentence for an alert and your Echo says it (needs Alexa Devices 2.1 or newer), or switch a button or switch on (needs Allow Unrestricted ISY Access).
+- Includes 1.0.1 and 1.0.2: new address setting, use your actual street address instead of only a ZIP code, with a reminder on the plugin page until you fill it in.
 
 1.0.2 - December 27, 2026
 - A message on the plugin page asks you to type in your street address and goes away when you do. The address box is now added for people who update.
