@@ -1,0 +1,349 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_level",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4",
+          "uom": "25",
+          "names": {
+            "0": "Clear",
+            "1": "Statement",
+            "2": "Advisory",
+            "3": "Watch",
+            "4": "Warning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_haz",
+      "ranges": [
+        {
+          "subset": "0,1,2,3",
+          "uom": "25",
+          "names": {
+            "0": "None",
+            "1": "Advisory",
+            "2": "Watch",
+            "3": "Warning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_sev",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4",
+          "uom": "25",
+          "names": {
+            "0": "Unknown",
+            "1": "Minor",
+            "2": "Moderate",
+            "3": "Severe",
+            "4": "Extreme"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_urg",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4",
+          "uom": "25",
+          "names": {
+            "0": "Unknown",
+            "1": "Past",
+            "2": "Future",
+            "3": "Expected",
+            "4": "Immediate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_cer",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4",
+          "uom": "25",
+          "names": {
+            "0": "Unknown",
+            "1": "Unlikely",
+            "2": "Possible",
+            "3": "Likely",
+            "4": "Observed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_text",
+      "ranges": [
+        {
+          "subset": "0",
+          "uom": "25",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ww_min",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ww_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "WeatherWarnings",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Update Now",
+            "native": "false"
+          },
+          {
+            "id": "TEST",
+            "name": "Test Warning (5 minutes)",
+            "native": "false"
+          },
+          {
+            "id": "TESTALERT",
+            "name": "Send Test Alert",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "home",
+      "name": "Weather Summary",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Level",
+          "editor": "ww_level"
+        },
+        {
+          "id": "GV10",
+          "name": "Top Alert",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV1",
+          "name": "Active Alerts",
+          "editor": "ww_count"
+        },
+        {
+          "id": "GV2",
+          "name": "Tornado",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV3",
+          "name": "Thunderstorm",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV4",
+          "name": "Flood",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV5",
+          "name": "Winter",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV6",
+          "name": "Wind",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV7",
+          "name": "Heat",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV8",
+          "name": "Cold and Frost",
+          "editor": "ww_haz"
+        },
+        {
+          "id": "GV9",
+          "name": "Hurricane and Tropical",
+          "editor": "ww_haz"
+        }
+      ],
+      "cmds": {
+        "sends": [
+          {
+            "id": "DON",
+            "name": "On"
+          },
+          {
+            "id": "DOF",
+            "name": "Off"
+          }
+        ],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "alert",
+      "name": "Weather Alert",
+      "icon": "Alarm",
+      "properties": [
+        {
+          "id": "GV11",
+          "name": "Alert",
+          "editor": "ww_text"
+        },
+        {
+          "id": "ST",
+          "name": "Level",
+          "editor": "ww_level"
+        },
+        {
+          "id": "GV1",
+          "name": "Severity",
+          "editor": "ww_sev"
+        },
+        {
+          "id": "GV2",
+          "name": "Urgency",
+          "editor": "ww_urg"
+        },
+        {
+          "id": "GV3",
+          "name": "Certainty",
+          "editor": "ww_cer"
+        },
+        {
+          "id": "GV4",
+          "name": "Minutes Left",
+          "editor": "ww_min"
+        },
+        {
+          "id": "GV5",
+          "name": "Headline",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV10",
+          "name": "What To Do",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV6",
+          "name": "Area",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV12",
+          "name": "Area 2",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV7",
+          "name": "Details 1",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV8",
+          "name": "Details 2",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV9",
+          "name": "Details 3",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV13",
+          "name": "Details 4",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV14",
+          "name": "Details 5",
+          "editor": "ww_text"
+        },
+        {
+          "id": "GV15",
+          "name": "Details 6",
+          "editor": "ww_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ]
+}

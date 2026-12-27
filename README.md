@@ -1,6 +1,6 @@
 # Weather Warnings for eisy
 
-Know what the warning actually says: National Weather Service warnings, watches and advisories for your actual street address on your eisy, with the alert name and full text, ready for your programs. NEW in 1.1: have your Echo say a sentence you type for each alert; [Alexa Devices](https://github.com/macjeff/alexa-devices-eisy) is supported directly. No account and no key.
+Know what the warning actually says: National Weather Service warnings, watches and advisories for your actual street address on your eisy, with the alert name and full text, ready for your programs. NEW: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)). No account and no key.
 
 ![A test alert on the node screen](weather-warnings.png)
 
@@ -37,7 +37,36 @@ Only the newest alert of each name is shown, so a re-issued statement replaces t
 
 - **area**: `zip` shows only alerts that cover the spot your address, ZIP code (or latitude and longitude) points to. `county` shows every alert in your county, which includes that spot. `both` means your spot and the whole county, the same list as `county`.
 
+## Phone alerts (UD Mobile)
+
+Supports direct UD Mobile alerts: you get one for each new National Weather Service warning, watch, advisory or statement this plugin shows, with no program to write. Off until you turn them on.
+
+1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
+2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
+3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
+4. Optional: add `alert_message` for your own wording, with {what} where the warning name goes, for example `There is a {what} at home`.
+5. Reload the eisy page, open the WeatherWarnings controller node and press **Send Test Alert**.
+
+## Alexa alerts
+
+Supports Alexa alerts (requires the Alexa Devices plugin): your Echo says each new warning. Off until you turn them on.
+
+1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/
+2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.
+3. Choose the Echo: `alexa_device` is its number in the Alexa Devices Target list (empty or 0 = All Devices).
+4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.
+5. Press **Send Test Alert**. The Echo says it within a few seconds.
+
+`alexa_alerts` speaks every alert type you have set to yes. If you also typed an `Announce` sentence for a type, you will hear both, so use one or the other for that type.
+
+The Test Warning button does not send a phone or Alexa alert. Warnings are checked once a minute, starting a few minutes after the plugin starts. These are extra notice only: keep a weather radio or your phone's emergency alerts.
+
 ## Changelog
+
+1.2.0 - December 27, 2026
+- Direct UD Mobile alerts for each new warning.
+- Alexa spoken alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy), 2.1 or newer).
+- Send Test Alert button. Both are off until you turn them on.
 
 1.1.0 - December 27, 2026
 - New optional announcements: type a sentence for an alert and your Echo says it (needs Alexa Devices 2.1 or newer), or switch a button or switch on (needs Allow Unrestricted ISY Access).
