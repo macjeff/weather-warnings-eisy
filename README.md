@@ -38,6 +38,9 @@ Only the newest alert of each name is shown, so a re-issued statement replaces t
 
 ## Changelog
 
+1.0.2 - December 27, 2026
+- A message on the plugin page asks you to type in your street address and goes away when you do. The address box is now added for people who update.
+
 1.0.1 - December 27, 2026
 - New address setting: use your actual street address instead of only a ZIP code.
 
