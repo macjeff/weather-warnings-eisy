@@ -1,19 +1,8 @@
 # License
 
-## Third-Party Attributions
-
-This plugin's development referenced the following licensed source(s). Attribution is provided per each source's own license terms -- review those terms directly before relying on or redistributing material from any of them:
-
-- [UniversalDevicesInc/udi_python_interface](https://github.com/UniversalDevicesInc/udi_python_interface) -- License: MIT
-- [Einstein42/udi-sonos-poly](https://github.com/Einstein42/udi-sonos-poly) -- License: MIT
-- [zatslogic/UDI_example](https://github.com/zatslogic/UDI_example) -- License: GPL-3.0
-- [hms-dbmi/udi-yac](https://github.com/hms-dbmi/udi-yac) -- License: MIT
-- [bpaauwe/udi-noaa-poly](https://github.com/bpaauwe/udi-noaa-poly) -- License: NOASSERTION
-- [BME-nodeservers/udi-noaa-poly](https://github.com/BME-nodeservers/udi-noaa-poly) -- License: NOASSERTION
-
 ## MIT License (this plugin's own code)
 
-Copyright (c) 2026 Macjeff
+Copyright (c) 2026 macjeff
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

@@ -122,7 +122,9 @@ class Home(udi_interface.Node):
         {'driver': d, 'value': 0, 'uom': 25, 'name': n} for d, n in (
             ('GV2', 'Tornado'), ('GV3', 'Thunderstorm'), ('GV4', 'Flood'), ('GV5', 'Winter'), ('GV6', 'Wind'),
             ('GV7', 'Heat'), ('GV8', 'Cold and Frost'), ('GV9', 'Hurricane and Tropical'),
-            ('GV10', 'Top Alert'))]
+            ('GV10', 'Top Alert'))] + [
+        {'driver': 'GV12', 'value': 0, 'uom': 56, 'name': 'Alerts Last 24 Hours'},
+        {'driver': 'GV13', 'value': 0, 'uom': 45, 'name': 'Minutes Until All Clear'}]
     commands = {}
 
 
@@ -257,6 +259,11 @@ def draw(ctl):
             LOGGER.warning('Weather Warnings: announcements: %s', ex)
         set_notices(ctl, ctl._message, alerts)
         announce(ctl, home, alerts)
+        try:
+            import ww_alerts
+            ww_alerts.after_draw(ctl, alerts, now)
+        except Exception as ex:
+            LOGGER.warning('Weather Warnings: extra alerts failed: %s', ex)
 
 
 def announce(ctl, home, alerts):
@@ -419,6 +426,11 @@ def refresh_now(ctl):
             alerts = reduce_alerts(parse(fetch(query_url(ctl, params)), params, time.time()))
         except Exception as ex:
             ctl._fails += 1
+            try:
+                import ww_alerts
+                ww_alerts.fetched(ctl, False)
+            except Exception as ex2:
+                LOGGER.warning('Weather Warnings: extra alerts failed: %s', ex2)
             if ctl._fails == 1:
                 LOGGER.warning('Weather Warnings: cannot read: %s', ex)
             ctl.setDriver('ST', 0)
@@ -429,6 +441,11 @@ def refresh_now(ctl):
             draw(ctl)
             return
         ctl._fails = 0
+        try:
+            import ww_alerts
+            ww_alerts.fetched(ctl, True)
+        except Exception as ex2:
+            LOGGER.warning('Weather Warnings: extra alerts failed: %s', ex2)
         ctl._message = getattr(ctl, '_warn', '')
         ctl._alerts = alerts
         ctl.setDriver('ST', 1)

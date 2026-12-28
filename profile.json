@@ -139,6 +139,11 @@
           "id": "ST",
           "name": "Status",
           "editor": "ED_CONTROLLER_ST"
+        },
+        {
+          "id": "GV1",
+          "name": "Minutes Since Update",
+          "editor": "ww_min"
         }
       ],
       "cmds": {
@@ -230,6 +235,16 @@
           "id": "GV9",
           "name": "Hurricane and Tropical",
           "editor": "ww_haz"
+        },
+        {
+          "id": "GV12",
+          "name": "Alerts Last 24 Hours",
+          "editor": "ww_count"
+        },
+        {
+          "id": "GV13",
+          "name": "Minutes Until All Clear",
+          "editor": "ww_min"
         }
       ],
       "cmds": {
