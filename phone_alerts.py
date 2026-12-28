@@ -5,6 +5,7 @@ What was already sent is kept in persist/ so a restart does not repeat it."""
 import json
 import logging
 import os
+import re
 import threading
 import time
 
@@ -80,7 +81,7 @@ def _wording(p, what, usual):
     return message.replace('{what}', str(what))
 
 
-def check(ctl, p, state):
+def check(ctl, p, state, own_rows=False):
     """One pass over the nodes. Changes state and returns the (group, message) pairs that are due."""
     import phone_rules as alert_rules
     quiet = getattr(alert_rules, 'QUIET', ())    # reminders: no "OK again"
@@ -93,6 +94,7 @@ def check(ctl, p, state):
     skip = {x.strip().rstrip(':').lower() for x in str(p.get('alert_skip', '')).split(',') if x.strip()}
     custom = '{what}' in str(p.get('alert_message', ''))
     connected = _number(ctl, 'ST') != 0
+    row = getattr(alert_rules, 'ROW', '') if own_rows else ''  # a setting per name: row + name
     due = []
     for nodedef, driver, label, bad, words, good in alert_rules.RULES:
         if label.rstrip(':') in skip:
@@ -107,7 +109,8 @@ def check(ctl, p, state):
             key = '%s.%s.names' % (nodedef, driver)
             for name in now:
                 if name not in state.get(key, []):
-                    due.append((_group(p, ''), _wording(p, name, '%s: %s' % (label, name))))
+                    own = str(p.get(row + name, '')).strip() if row else ''
+                    due.append((_group(p, ''), own or _wording(p, name, '%s: %s' % (label, name))))
             state[key] = now
             continue
         for node in mine:
@@ -141,6 +144,35 @@ def check(ctl, p, state):
     return due
 
 
+def notice_targets(p):
+    """(phone, alexa): the two settings "Alert on plugin problem to UD Mobile" and "... to Alexa"."""
+    low = {str(k).strip().lower(): str(v).strip().lower() for k, v in p.items()}
+    return tuple(low.get('alert on plugin problem to ' + to, '') in ('yes', 'on', 'true', '1') for to in ('ud mobile', 'alexa'))
+
+
+def send_notices(ctl, p, state, title):
+    """The messages on the plugin's own page: each one is sent once, when it first appears."""
+    phone, alexa = notice_targets(p)
+    if not (phone or alexa):
+        return
+    notices = ctl.poly.Notices
+    raw = dict(getattr(notices, '_rawdata', None) or {})
+    seen = state.get('_notices', [])
+    for key in sorted(raw):
+        if key in seen or re.match(r'alert\d+$', key):  # warning text: the plugin's own alerts cover it
+            continue
+        words = re.sub(r'<[^>]*>', ' ', str(raw[key]))
+        words = ' '.join(words.split())[:240]
+        if not words:
+            continue
+        if phone:
+            send(ctl, title, words, dict(p, alert_group=str(p.get('notice_group', '')).strip() or p.get('alert_group', '')))
+        if alexa:
+            import say_alerts
+            say_alerts.drop(title, '%s. %s' % (title, say_alerts._tidy(words)), say_alerts._device(p), False)
+    state['_notices'] = sorted(raw)
+
+
 def _run(ctl, attr):
     from phone_rules import TITLE
     path = os.path.join(ctl.persist_dir, 'phone_state.json')
@@ -153,10 +185,15 @@ def _run(ctl, attr):
     while True:
         try:
             p = getattr(ctl, attr, None) or {}
+            had = list(state.get('_notices', []))
+            send_notices(ctl, p, state, TITLE)
+            if state.get('_notices', []) != had:
+                with open(path, 'w', encoding='utf-8') as f:
+                    json.dump(state, f)
             if enabled(p):
                 before = dict(state)
                 by_group = {}
-                for group, body in check(ctl, p, state):
+                for group, body in check(ctl, p, state, True):
                     by_group.setdefault(group, []).append(body)
                 for group, due in by_group.items():
                     if len(due) > 5:  # one summary instead of a flood

@@ -2,6 +2,8 @@
 
 Know what the warning actually says: National Weather Service warnings, watches and advisories for your actual street address on your eisy, with the alert name and full text, ready for your programs. NEW: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)). No account and no key.
 
+**New in 1.3:** type your own UD Mobile sentence for each alert type: add a line named `UD Mobile <alert name>` on the Configuration page, for example `UD Mobile Tornado Warning`.
+
 ![A test alert on the node screen](weather-warnings.png)
 
 - Enter your street address so alerts are for your house, or just a ZIP code
