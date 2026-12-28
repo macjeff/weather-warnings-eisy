@@ -65,6 +65,15 @@ The Test Warning button does not send a phone or Alexa alert. Warnings are check
 
 ## Changelog
 
+1.3.2 - December 28, 2026
+- Small internal change: an optional local file can adjust when a button is pressed again. No change for you unless you use one.
+
+1.3.1 - December 27, 2026
+- Upgraders also get the blank `UD Mobile` sentence lines; help text updated.
+
+1.3.0 - December 27, 2026
+- Your own UD Mobile sentence for each alert type: a line named `UD Mobile <alert name>`.
+
 1.2.0 - December 27, 2026
 - Direct UD Mobile alerts for each new warning.
 - Alexa spoken alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy), 2.1 or newer).
