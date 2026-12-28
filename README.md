@@ -65,6 +65,9 @@ The Test Warning button does not send a phone or Alexa alert. Warnings are check
 
 ## Changelog
 
+1.3.3 - December 28, 2026
+- The license file now lists the open-source projects this plugin was built from.
+
 1.3.2 - December 28, 2026
 - Small internal change: an optional local file can adjust when a button is pressed again. No change for you unless you use one.
 
